@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block childpage %}
+<style>
+    .profile-bg {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        min-height: 500px;
+        padding: 50px 0;
+        border-radius: 1.5rem;
+        margin: 20px;
+    }
+
+    .profile-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+        border-radius: 1.5rem;
+        padding: 40px;
+        color: var(--dark);
+    }
+    
+    .profile-img {
+        max-height: 300px;
+        border-radius: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        transition: transform 0.4s ease;
+    }
+    
+    .profile-img:hover {
+        transform: scale(1.05);
+    }
+
+    .btn-gradient-1 {
+        background: linear-gradient(45deg, #E91E63, #880E4F);
+        color: white;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-gradient-1:hover {
+        background: linear-gradient(45deg, #880E4F, #E91E63);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+        color: white;
+    }
+
+    .btn-gradient-2 {
+        background: linear-gradient(45deg, var(--primary), var(--secondary));
+        color: white;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-gradient-2:hover {
+        background: linear-gradient(45deg, var(--secondary), var(--primary));
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        color: white;
+    }
+    
+    .mid {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 800;
+        font-size: 3.5rem;
+        background: -webkit-linear-gradient(45deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+
+<div class="row">
+    <div class="col-sm-6 mx-auto text-center my-4">
+        <p class="fs-2 fw-bold m-0" style="color: var(--dark);">My <span style="color: var(--primary);">Portfolio</span> <i class="fa-solid fa-book ps-2"></i></p>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <div class="row profile-bg shadow-lg">
+        <div class="col-sm-10 mx-auto profile-card hover-scale">
+            <div class="row align-items-center">
+                <div class="col-sm-5 text-center mb-4 mb-sm-0">
+                    <!-- Updated to use the new portrait image. Please save your attached image as 'portrait.jpg' in the static/images/ folder! -->
+                    <img src="{% static 'images/portrait.jpg' %}" alt="Vishal Verma" class="profile-img img-fluid" style="object-fit: cover; border: 4px solid var(--primary); padding: 5px; border-radius: 50%; width: 250px; height: 250px;">
+                </div>
+                <div class="col-sm-7 ps-sm-5">
+                    <div class="fs-4 text-muted mb-2">Hi, I am</div>
+                    <div class="mid mb-2">VISHAL VERMA</div>
+                    <b class="fs-4 text-muted d-block mb-4">Full Stack Developer & AI Enthusiast</b>
+                    
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="#" class="btn btn-gradient-1 fs-5 px-4 py-2 rounded-pill text-decoration-none">
+                            <i class="fa-solid fa-download me-2"></i> Download CV
+                        </a>
+                        <a href="#" class="btn btn-gradient-2 fs-5 px-4 py-2 rounded-pill text-decoration-none">
+                            <i class="fa-solid fa-briefcase me-2"></i> My Portfolio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

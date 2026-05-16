@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block childpage %}
+
+ <div class="row">
+
+          <div class="sol sm- 12">
+
+
+          </div>
+        </div>
+        <div class="row slider ">
+<!--start slider-->
+  <div class="col-sm-12 px-0">
+
+    <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="carousel-inner ">
+          {% for x in sliderdata %}
+        <div class="carousel-item active " data-bs-interval="2000">
+          <img src="../{{x.slider_image}}" height="550px" class="d-block w-100" alt="...">
+          <div class="carousel-caption d-none d-md-block glass-panel px-4 py-3 mb-4 mx-auto" style="max-width: 600px; color: var(--dark);">
+            <h5 class="fw-bold">{{x.title}}</h5>
+            <p>{{x.description}}</p>
+          </div>
+        </div>
+
+{% endfor %}
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+        data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+        data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+  </div><!--end slider-->
+</div>
+ <div class="container-fluid bg-light">
+
+    <div class="container notice">
+      <div class="row notice ">
+        <div class="col-sm-8">
+          <div class="row my-4 glass-panel p-3">
+            <div class="fs-3 text-center mb-3">Latest <b class="txt-color1">Notice</b></div>
+          </div>
+            <marquee direction="up" onmouseover="stop()" onmouseleave="start()" class="px-2" style="height: 350px;">
+            {% for x in ndata %}
+            <!-- start notice section-->
+
+
+            <div class="row p-3 mb-3 glass-panel hover-scale border-0">
+              <div class="col-sm-4">
+                    <p class="text-muted">  <i class="fa-solid fa-calendar-days pe-1 txt-color1"></i><b>Posted date : {{x.posted_date}}</b></p>
+               </div>
+                <div class="col-sm-8">
+                    <a href="{{x.notice_link}}" target="_blank" style="text-decoration:none;" class="text-muted">
+                     <img src="{% static 'images/new.gif'%} " height="40px"/>
+                        {{x.notice}}
+                    </a>
+                </div>
+            </div>
+            <!-- end notice section-->
+            {% endfor %}
+</marquee>
+
+          </div>
+        <div class="col-sm-4">
+          <div class="row my-4 glass-panel p-4 mx-1">
+            <div class="fs-4 text-center mb-4">Latest <b class="txt-color1"> Event</b></div>
+           <div class="col-sm-2">
+              <p>15 sep</p>
+            </div>
+            <div class="col-sm-10">
+              <p>AICTE FEEDBACK </p>
+            </div>
+            <hr />
+            <div class="col-sm-2">20 Dec</div>
+            <div class="col-sm-10">
+              <p>ADMISSION AND FEE REGULATORY COMMITTEE</p>
+            </div>
+            <hr />
+            <div class="col-sm-2">04 Sep</div>
+            <div class="col-sm-10">
+              <p>TECHPILE TECHNOLOGY AND TRAINING INSTITUTE</p>
+            </div>
+            <hr/><div class="col-sm-2">14 Num</div>
+            <div class="col-sm-10">
+              <p>U.P. SCHOLARSHIP</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<div class="fs-2 text-center">-- Vision & Founder --</div>
+  <div class="container vision">
+    <div class="row mt-3 vision">
+      <div class="col-sm-6">
+        <div class="card mb-3 glass-panel border-0 hover-scale" style="max-width: 540px;">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="{% static 'images/FIRST1.jpeg' %}" class="img-fluid rounded-start" alt="...">
+            </div>
+            <div class="col-md-8">
+              <div class="card-body ms-4 mt-2">
+                <h5 class="card-title">मौलाना अबुल कलाम आज़ाद</h5>
+                <h5 class="card-title">First Education Minister</h5>
+                <h5 class="card-title">15 अगस्त 1947</h5>
+                <h5 class="card-title">	22 जनवरी 1958</h5>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="vline px-4 py-4 mb-3">
+          मौलाना अबुल कलाम आज़ाद या अबुल कलाम गुलाम मुहियुद्दीन (11 नवंबर, 1888 - 22 फरवरी, 1958) एक प्रसिद्ध भारतीय मुस्लिम विद्वान थे। वे कवि, लेखक, पत्रकार और भारतीय स्वतंत्रता सेनानी थे। भारत की आजादी के बाद वे एक महत्त्वपूर्ण राजनीतिक पद पर रहे। वे महात्मा गांधी के सिद्धांतो का समर्थन करते थे। खिलाफत आंदोलन में उनकी महत्वपूर्ण भूमिका रही। 1923 में वे भारतीय राष्ट्रीय कांग्रेस के सबसे कम उम्र के प्रेसीडेंट बने। वे 1940 और 1945 के बीच कांग्रेस के प्रेसीडेंट रहे। आजादी के बाद वे भारत के उत्तर प्रदेश राज्य के रामपुर जिले से 1952 में सांसद चुने गए और वे भारत के पहले शिक्षा मंत्री बने।[1]
+        </div>
+      </div>
+
+      <div class="col-sm-6">
+        <div class="card mb-3 glass-panel border-0 hover-scale" style="max-width: 540px;">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="{% static 'images/FIRST3.jpg' %}" class="img-fluid rounded-start" alt="...">
+            </div>
+            <div class="col-md-8">
+              <div class="card-body">
+                <h5 class="card-title">डॉ. के. एल. श्रीमली (राज्य मंत्री)</h5>
+                <h5 class="card-title">Second Education Minister</h5>
+                <h5 class="card-title">22 जनवरी 1958</h5>
+                <h5 class="card-title">31 अगस्त 1963</h5>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="vline px-4 py-4 mb-3">
+         कालू लाल श्रीमाली (डिसेंबर १९०९ - ५ जानेवारी २०००) हे भारत सरकारचे केंद्रीय शिक्षण मंत्री होते तसेच एक प्रतिष्ठित संसदपटू आणि शिक्षणतज्ज्ञ होते.
+
+त्यांचा जन्म डिसेंबर १९०९ मध्ये उदयपूर येथे झाला आणि बनारस हिंदू विद्यापीठ, कलकत्ता विद्यापीठ आणि कोलंबिया विद्यापीठ, न्यू यॉर्क येथे त्यांचे शिक्षण झाले.
+
+मे १९५५ ते ऑगस्ट १९६३ या काळात त्यांनी केंद्रीय मंत्री परिषदेत शिक्षणमंत्री म्हणून काम केले. श्रीमाळी यांनी एप्रिल १९५२ ते एप्रिल १९५६ आणि एप्रिल १९५६ ते एप्रिल १९६२ पर्यंत राज्यसभेत राजस्थान राज्याचे प्रतिनिधित्व केले.[१]
+        </div>
+      </div>
+
+    </div>
+  </div>
+ <!--Feedback Section Start-->
+<div class="row">
+    <div class="col-sm-5 mx-auto text-center my-4">
+        <p class="fs-3 m-0">Student <b class="txt-color1"> Says<i class="fa-solid fa-user ps-1"></i></b></p>
+
+        <hr/>
+    </div>
+</div>
+
+  <div class="container feedback">
+    <div class="row feedback">
+        {% for i in fdata %}
+      <div class="col-sm-6 mb-4">
+        <div class="glass-panel p-4 hover-scale h-100">
+          <div class=" px-3 mt-3">
+              {{i.feedback}}
+              <div class="row mx-4 my-3">
+                    <div class="col-sm-2"><img class="rounded-circle" src="../{{i.picture}}" height="40px" /></div>
+                  <div class="col-sm-10 "><b class="ms-1 mt-5">{{i.name}}</b>
+              </div>
+              </div>
+          </div>
+        </div>
+      </div>
+ {% endfor %}
+        </div>
+
+  </div>
+ <!-- Feedback Section end-->
+
+
+{% endblock %}

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+  <title>Babu Banarasi Das University</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet" />
+  <link href="{% static 'css/all.css' %}" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    body {
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+    }
+
+    h1, h2, h3, h4, h5, h6, .navbar-brand, .fs-1, .fs-2, .fs-3, .fs-4 {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    :root {
+      --primary: #6366f1; /* Vibrant Indigo */
+      --secondary: #8b5cf6; /* Deep Violet */
+      --dark: #0f172a; /* Slate Dark */
+      --light: #f8fafc; /* Slate Light */
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.4);
+      --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+      
+      /* Legacy Variables mapped to new palette */
+      --bgcolor1: var(--primary);
+      --bgcolor2: var(--dark);
+      --bgcolor3: var(--secondary);
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 1rem;
+    }
+
+    .hover-scale {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hover-scale:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+
+
+    .bg-mycolor1 {
+      background: var(--bgcolor1);
+    }
+
+    .bg-mycolor2 {
+      background: var(--bgcolor2);
+    }
+
+    .bg-mycolor3 {
+      background: var(--bgcolor3);
+    }
+
+    .txt-color1 {
+      color: var(--bgcolor1);
+    }
+
+    .txt-color2 {
+      color: var(--bgcolor2);
+    }
+
+    .txt-color3 {
+      color: var(--bgcolor3);
+    }
+
+    .t1 a {
+      text-decoration: none;
+      color: white;
+    }
+
+    .t1 {
+      font-size: 15px;
+    }
+
+    .ic {
+      border: 2px solid var(--bgcolor1);
+      color: var(--bgcolor1);
+      height: 30px;
+      line-height: 30px;
+      width: 30px;
+      text-align: center;
+      border-radius: 1px;
+      transition: all .5s;
+    }
+
+    .ic:hover {
+      color: var(--bgcolor3);
+      transform: rotate(30deg);
+      transition: all .5s;
+    }
+
+    #menu {
+      min-height: 60px;
+      background: transparent !important;
+    }
+
+    #menu ul li a {
+      color: var(--dark);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    ul li a:hover {
+      color: var(--primary) !important;
+    }
+
+    .utka:hover {
+      color: var(--primary) !important;
+    }
+
+    .con:hover {
+      background: var(--bgcolor3);
+    }
+
+    .vision {
+      min-height: 330px;
+    }
+
+    .vline {
+      border-left: 5px solid #812ab4;
+      min-height: 50px;
+    }
+
+    .hline {
+      border-top: 5px solid #812ab4;
+      width: 40px;
+    }
+
+    .gallery {
+      min-height: 300px;
+    }
+
+    .recruiters {
+      min-height: 300px;
+    }
+
+    .rsection {
+      min-height: 100px;
+    }
+
+    .rimg {
+      max-height: 150px;
+    }
+
+    .AD,
+    #ipl p a {
+      text-decoration: none;
+
+    }
+
+    #ipl p a:hover {
+      color: #812ab4 !important;
+
+    }
+
+    .feedback {
+      min-height: 300px;
+    }
+
+    .notice {
+      min-height: 100px;
+
+    }
+
+    .about {
+      min-height: 300px;
+    }
+
+    .contact {
+      min-height: 300px;
+
+    }
+
+    .IMG {
+      
+    }
+
+    .imgcenter {}
+
+    .bfooter a {
+      text-decoration: none;
+    }
+
+    /* Glassmorphism Chatbot Styles */
+    .chat-widget-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bgcolor1), var(--bgcolor2));
+      color: white;
+      border: none;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      cursor: pointer;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      transition: transform 0.3s;
+    }
+    .chat-widget-btn:hover {
+      transform: scale(1.1);
+    }
+    .chat-window {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 350px;
+      height: 450px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-header {
+      background: rgba(129, 42, 180, 0.8);
+      color: white;
+      padding: 15px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-header span {
+      cursor: pointer;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-message {
+      max-width: 80%;
+      padding: 10px 15px;
+      border-radius: 15px;
+      font-size: 14px;
+    }
+    .chat-message.bot {
+      background: rgba(255, 255, 255, 0.8);
+      color: #333;
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+    .chat-message.user {
+      background: var(--bgcolor1);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+    .chat-input-area {
+      display: flex;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .chat-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.8);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 20px;
+      outline: none;
+    }
+    .chat-send-btn {
+      background: var(--bgcolor1);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-left: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container-fluid px-0">
+    <div class="row t1 bg-mycolor2 text-light text-center py-1">
+      <div class="col-sm-3 ">
+        <a href="#">FAQ</a> |
+        <a href="#">About us</a> |
+        <a href="/contact/">Contact & support</a>
+      </div>
+      <div class="col-sm-3 ">
+        <i class="fa-solid fa-phone ic "></i> +91 8115500585
+      </div>
+      <div class="col-sm-3">
+        <i class="fa-solid fa-envelope ic"></i> vishalkaverma811@gmail.com
+      </div>
+      <div class="col-sm-3 pt-1">
+        <a href="/admin/" target="_blank" class="badge bg-mycolor1 rounded-pill">Admin Card</a>
+      </div>
+    </div>
+    <div class="row t2" style="min-height:150px;">
+      <div class="col-sm-12 mx-auto">
+        <div class="row">
+          <div class="col-sm-3 ">
+            <center> <img src="{% static 'images/bbdu.jfif'%}" class="img-thumbnail border-0 mt-2"
+                style="max-height:130px;" /></center>
+          </div>
+          <div class="col-sm-5 text-center mt-4">
+            <p class=""> <b class="fs-2 txt-color1">BABU BANARASI DAS UNIVERSITY LUCKNOW</b>
+            </p>
+          </div>
+
+          <div class="col-sm-4 text-center  mt-5">
+            <a href=""><i class="fa-brands fa-instagram ic fs-5"></i></a>
+            <a href="" class="ms-2"><i class="fa-brands fa-facebook fs-5 ic"></i></a>
+            <a href="" class="ms-2"><i class="fa-brands fa-youtube ic fs-5"></i></a>
+            <a href="https://www.linkedin.com/in/vishalkaverma" class="ms-2">
+              <i class="fa-brands fa-linkedin ic fs-5"></i></a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="row menu sticky-top mt-3 mb-4 mx-2 z-3" style="min-height:50px;">
+
+      <div class="col-sm-10 mx-auto">
+        <!-- start menu-->
+        <nav class="navbar navbar-expand-lg glass-panel px-4 py-2 hover-scale" id="menu">
+          <div class="container-fluid">
+
+            <a class="navbar-brand txt-color3 utka fw-bold" href="/portfolio/">VISHAL VERMA</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+              aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon "></span>
+            </button>
+            <div class="collapse navbar-collapse " id="navbarSupportedContent">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0 px-3 mx-4">
+                <li class="nav-item">
+                  <a class="nav-link active " aria-current="page" href="/home/"><i
+                      class="fa-solid fa-house  pe-2"></i>Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/about/"><i class="fa-solid fa-address-card pe-2"></i>About us</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/infra/"><i class="fa-solid fa-road-bridge pe-2"></i>Infrastructure</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/courses/"><i class="fa-solid fa-book pe-2"></i>Courses</a>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link" href="/faculty/"><i class="fa-solid fa-users pe-2"></i>Faculty</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/alumni/"><i class="fa-solid fa-record-vinyl pe-2"></i>Alumni</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/recruiters/"><i class="fa-solid fa-user pe-2"></i>Recruiters</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/gallery/"><i class="fa-solid fa-photo-film pe-2"></i>Gallery</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/principal/"><i class="fa-solid fa-user-tie pe-2"></i>Principal</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/feedback/"><i class="fa-solid fa-comment pe-2"></i>Feedback</a>
+                </li>
+
+
+              </ul>
+
+            </div>
+          </div>
+        </nav>
+        <!-- end menu-->
+      </div>
+
+    </div>
+    <div class="row">
+      <div class="col-sm-12">
+        {% block childpage %}
+
+        {% endblock %}
+      </div>
+    </div>
+
+    <!-- About us Section start-->
+
+
+
+    <!-- About us Section end-->
+
+
+
+
+
+
+    <div class="row bg-mycolor2 mt-3" id="ipl" style="min-height:300px;">
+      <section class="text-light ">
+        <div class="container text-center text-md-start mt-5">
+
+          <div class="row mt-3">
+
+            <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+
+              <h6 class="text-uppercase fw-bold mb-4">
+                ABOUT_US
+              </h6>
+              <p>
+                <a href="#!" class="text-reset">About SSPI</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">History</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Vision, Misson & Values</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Chairman's Message</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Principal's Message</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Working Committee</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Donors</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Principals</a>
+              </p>
+            </div>
+
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+
+              <h6 class="text-uppercase fw-bold mb-4">
+                STUDENTS ZONE
+              </h6>
+              <p>
+                <a href="#!" class="text-reset">Tentative Schedule</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset"> Result</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Gender Sensitization Cell</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset"> E-Magazine</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Scholarship & Free ship</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Anti Ragging Committtee</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset"> Academic Calender</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset"> Code Of Conduct</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset"> Form</a>
+              </p>
+            </div>
+
+            <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4 bal">
+
+              <h6 class="text-uppercase fw-bold mb-4">
+                ACTIVITIES
+              </h6>
+              <p style="list-style-type: none;">
+                <a href="#!" class="text-reset"> </a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Cells & Committees</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset"> Red Cross Activities</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset"> Maitri Setu</a>
+              </p>
+              <p style="list-style-type: none;">
+                <a href="#!" class="text-reset"></a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Educational Tour</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Sports Activities</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset"> NSS</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset"> NCC</a>
+              </p>
+            </div>
+
+            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 ">
+
+              <h6 class="text-uppercase fw-bold mb-4">MEDIA</h6>
+              <p>
+                <a href="#!" class="text-reset">College News/Activities</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Downloads</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Photo Gallery</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Video Gallery</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Awards & Recognitions</a>
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <div class="row bfooter text-center text-light py-4" style="background-color: var(--dark);">
+      <div class="col-sm-12 text-center fs-5">
+        <a href="/portfolio/" class="text-light text-decoration-none hover-scale d-inline-block px-3 py-2 rounded-pill glass-panel"><b class="txt-color1">Developed by : </b>Er Vishal Verma </a>
+      </div>
+    </div>
+  </div>
+  <!--  <div class="row">-->
+  <!--    <div class="col-sm-5 mx-auto  my-4">-->
+  <!--        <p class="fs-3 m-0">Developed by &ndash;&gt; <b class="txt-color1">UTKARSH SRIVASTAVA</b></p>-->
+
+  <!--    </div>-->
+  <!--</div>-->
+  <!-- Chatbot Widget -->
+  <button class="chat-widget-btn" id="chatBtn" onclick="toggleChat()">
+    <i class="fa-solid fa-comment-dots"></i>
+  </button>
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div><i class="fa-solid fa-robot pe-2"></i> BBDU Assistant</div>
+      <span onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></span>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-message bot">Hello! How can I assist you today?</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+      <button class="chat-send-btn" onclick="sendMessage()">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const chatWindow = document.getElementById('chatWindow');
+      chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim();
+      if (!message) return;
+
+      appendMessage('user', message);
+      input.value = '';
+
+      // Send to FastAPI Backend
+      try {
+        const response = await fetch('http://127.0.0.1:8001/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ message: message })
+        });
+        const data = await response.json();
+        appendMessage('bot', data.reply);
+      } catch (error) {
+        appendMessage('bot', 'Sorry, I am currently offline. Please try again later.');
+      }
+    }
+
+    function appendMessage(sender, text) {
+      const messagesDiv = document.getElementById('chatMessages');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `chat-message ${sender}`;
+      msgDiv.innerText = text;
+      messagesDiv.appendChild(msgDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+  </script>
+  <script src="{% static 'js/bootstrap.bundle.js'%}"></script>
+</body>
+
+</html>
